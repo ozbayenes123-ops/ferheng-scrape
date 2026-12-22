@@ -25,7 +25,7 @@ The data pipeline and the first Android MVP are implemented.
 | Source filter | Implemented |
 | Language-direction filter | Implemented |
 | Favorites and history | Not implemented yet |
-| Android APK build | Blocked locally because Android SDK/Gradle are not installed |
+| Android APK build | Debug APK built and stored chunked in `data/parts/`; signed release not configured |
 
 ## Data Snapshot
 
@@ -207,17 +207,21 @@ internet access on first data download and is not fully offline from first use.
 
 ### Android prerequisites
 
-- Android Studio
-- Android SDK 35
-- JDK 17 or newer
-- Gradle compatible with Android Gradle Plugin 8.7.3
+- Android Studio or the command-line Android SDK 35
+- JDK 17 or newer (JDK 21 tested)
+- Gradle 8.11.1 via the Gradle wrapper included in `android/`; an offline copy
+  of the distribution is stored chunked in `data/parts/`
 
-The current development machine has Java 21, but Android SDK, Gradle, ADB, and
-the Gradle wrapper are not installed. Therefore the source project and database
-have been validated, but an APK has not yet been assembled on this machine.
+Build the debug APK:
 
-Open the `android/` directory in Android Studio after installing the required
-toolchain and build the `app` module.
+```powershell
+cd android
+.\gradlew.bat assembleDebug
+```
+
+The wrapper downloads the Gradle 8.11.1 distribution and Android dependencies
+on first use. A prebuilt debug APK is stored chunked in `data/parts/`; restore
+it from the project root with `python data/join_data.py`.
 
 ## Package Size
 
@@ -248,8 +252,8 @@ The current checks include:
 - Language-direction search against real Tirsik entries.
 - Android XML resource and manifest parsing.
 
-The remaining validation step is a real Android debug/release build after the
-Android SDK and Gradle toolchain are installed.
+The Android debug APK build has been validated on the development machine; a
+signed release build remains to be done.
 
 ## Tirsik Scraper
 
@@ -312,7 +316,7 @@ They must be resolved before bundling the Tirsik snapshot in a public release.
 ## Roadmap
 
 - Resolve Tirsik completeness and redistribution permission.
-- Install Android SDK/Gradle and produce the first debug APK.
+- Produce a signed release build (AAB) and Play Asset Delivery packaging.
 - Add favorites and search history with local persistence.
 - Add detail pages, copy/share actions, and source links.
 - Add Play Asset Delivery for the large database.

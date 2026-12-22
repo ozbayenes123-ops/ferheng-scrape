@@ -20,6 +20,7 @@ local.properties
 *.aab
 *.dex
 *.jar
+!android/gradle/wrapper/gradle-wrapper.jar
 
 # Local toolchain archives (the zip is stored chunked in data/parts/)
 .tools/

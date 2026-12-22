@@ -25,10 +25,17 @@ Android module.
 
 ## Build prerequisites
 
-- Android Studio with Android SDK 35
-- JDK 17 or newer
-- Gradle/Gradle wrapper
+- Android Studio with Android SDK 35 (or the command-line Android SDK)
+- JDK 17 or newer (JDK 21 tested)
+- Gradle 8.11.1 through the included wrapper (`gradlew.bat` / `gradlew`); the
+  wrapper downloads the distribution on first use, and an offline copy of the
+  zip is stored chunked in `../data/parts/`
 
-The current development machine has Java 21 but does not yet have Android SDK,
-Gradle, or ADB installed, so the project has been checked with the data
-pipeline and SQLite tests but not assembled locally yet.
+Build the debug APK:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+A prebuilt debug APK is stored in `../data/parts/app-debug.apk.*`; restore it
+from the project root with `python data/join_data.py`.
