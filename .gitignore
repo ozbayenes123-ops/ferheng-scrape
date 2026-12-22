@@ -1,11 +1,9 @@
-# Databases and generated data
+# Databases (release data is stored as chunks in data/parts/)
 *.db
 *.db-wal
 *.db-shm
 *.sqlite
 *.sqlite3
-artifacts/
-sources/
 
 # Python
 __pycache__/
@@ -23,18 +21,8 @@ local.properties
 *.dex
 *.jar
 
-# Local toolchain archives
+# Local toolchain archives (the zip is stored chunked in data/parts/)
 .tools/
-
-# Downloaded third-party web assets (fetched by download_js.py / download_chunks.py)
-/app-*.js
-/PageDictionary-*.js
-/PageDictWord-*.js
-/dictionary_helpers-*.js
-/theme_setup-*.js
-/ferheng_raw.html
-/data_page.json
-/ziggy_full.json
 
 # Logs
 *.log

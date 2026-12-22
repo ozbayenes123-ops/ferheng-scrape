@@ -85,20 +85,21 @@ ferheng_scrape/
       dictionary.db                  Offline database asset
 ```
 
-### Files not committed to git
+### Release data in the repository
 
-The repository contains code and documentation only. Large or third-party
-data files are ignored via `.gitignore` and must be regenerated locally:
+Large files are committed as 45 MiB chunks under `data/parts/` so every piece
+stays under GitHub's 100 MB file limit: `ferheng.db`, `dictionary.db` (restores
+both `artifacts/dictionary.db` and the Android asset), `app-debug.apk` and
+`gradle-8.11.1.zip`. Reassemble and verify them with:
 
-- `ferheng.db` (Tirsik scrape snapshot, about 210 MB)
-- `artifacts/dictionary.db` and `artifacts/dictionary_manifest.json`
-- `android/app/src/main/assets/database/dictionary.db` (about 300 MB)
-- `sources/` (cached Kurdish-Tech chunks, about 64 MB)
-- `android/app/build/`, `android/.gradle/`, `.tools/` (build output and Gradle)
-- downloaded Tirsik JS/HTML snapshots and `*.log` files
+```powershell
+python data/join_data.py
+```
 
-Run the scraper first to create `ferheng.db`, then run the pipeline to build
-the release database.
+`sources/` (cached Kurdish-Tech chunks) and `artifacts/dictionary_manifest.json`
+are committed directly. Not committed: `android/app/build/` intermediates,
+`android/.gradle/`, `.tools/` extracted distribution, `local.properties` and
+`*.log` files. See `data/README.md` for sizes and SHA-256 checksums.
 
 ## Data Pipeline
 

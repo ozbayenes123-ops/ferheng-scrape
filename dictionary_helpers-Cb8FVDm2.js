@@ -1,0 +1,1 @@
+import{z as e,_ as s}from"./app-DOZB23Me.js";const a={0:"kurmanci",1:"zazaki",2:"sorani",3:"tirki",4:"ingilizi",5:"elmani",6:"rusi",7:"koreyi",8:"esperanto"},o={kurmanci:"kmr",zazaki:"zza",sorani:"ckb",tirki:"tur",ingilizi:"eng",elmani:"deu",rusi:"rus",koreyi:"kor",esperanto:"epo"},t=e(()=>Object.keys(a).reduce((r,i)=>({...r,[i]:s(a[i])}),{}));export{a,o as b,t as d};

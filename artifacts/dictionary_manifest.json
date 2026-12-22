@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-08-10T22:34:51.701109+00:00",
+  "github_repo": "Kurdish-Tech/kurdish-tech.github.io",
+  "github_ref": "81cf23f06109dc5521d570a2b33e746435b77484",
+  "total_entries": 1015139,
+  "distinct_words": 722401,
+  "source_counts": {
+    "kurdish-tech": 535124,
+    "tirsik": 480015
+  },
+  "source_distinct_words": {
+    "kurdish-tech": 448616,
+    "tirsik": 376334
+  },
+  "pipeline_input_counts": {
+    "kurdish-tech": 535124,
+    "tirsik": 480015
+  },
+  "database": "artifacts/dictionary.db",
+  "database_bytes": 321966080,
+  "database_sha256": "78f5ecf0a249aea7967abe381e6319f8c7c93bdd66ae01d9f4db67c07b3d0868",
+  "tirsik_license_warning": true
+}

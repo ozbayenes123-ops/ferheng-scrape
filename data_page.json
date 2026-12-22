@@ -1,0 +1,111 @@
+{
+  "component": "Frontend/PageDictionary",
+  "props": {
+    "errors": {},
+    "php_version": "8.4.14",
+    "csrf_token": "ekAFt1xQXVTdBX8fjfjuwmZ50rjJhYKiXywhtlLt",
+    "auth": {
+      "user": null,
+      "session_lifetime": 120,
+      "session_expire": null,
+      "activeUsers": []
+    },
+    "localization": {
+      "locale": "kmr",
+      "locales": {
+        "kmr": [
+          "kurmancî"
+        ],
+        "zza": [
+          "zazakî"
+        ],
+        "en": [
+          "english"
+        ]
+      },
+      "current_time": 1785692226
+    },
+    "requested_topics": [
+      {
+        "id": 1516,
+        "title": "ozempic",
+        "responded_by": null,
+        "created_at": 1785617285,
+        "created_by": 1394301542
+      },
+      {
+        "id": 1515,
+        "title": "çima em bi mejûyê xwe nêzî îslamê nebûn",
+        "responded_by": null,
+        "created_at": 1784849344,
+        "created_by": 1394303918
+      },
+      {
+        "id": 1514,
+        "title": "her netewe bi mejûyê xwe nêzî îslamê bû , ji xeynî kurdan",
+        "responded_by": null,
+        "created_at": 1784849290,
+        "created_by": 1394303918
+      },
+      {
+        "id": 1512,
+        "title": "kemal burkay",
+        "responded_by": null,
+        "created_at": 1784072831,
+        "created_by": 1394303828
+      },
+      {
+        "id": 1511,
+        "title": "avukat hüseyin yıldırım",
+        "responded_by": null,
+        "created_at": 1784072814,
+        "created_by": 1394303828
+      },
+      {
+        "id": 1510,
+        "title": "rovî xerzik",
+        "responded_by": null,
+        "created_at": 1783673065,
+        "created_by": 1394302645
+      },
+      {
+        "id": 1509,
+        "title": "diyar adin",
+        "responded_by": null,
+        "created_at": 1783449772,
+        "created_by": 1394301542
+      },
+      {
+        "id": 1508,
+        "title": "claude fable 5",
+        "responded_by": null,
+        "created_at": 1783030788,
+        "created_by": 1394301542
+      },
+      {
+        "id": 1507,
+        "title": "stranên li ser kurdan ji alî milletê din hatini çêkirin mînak: ya şivan perwer apê ho",
+        "responded_by": null,
+        "created_at": 1782907423,
+        "created_by": 1394303595
+      },
+      {
+        "id": 1506,
+        "title": "şoreşa zimanî ya li çînê",
+        "responded_by": null,
+        "created_at": 1782841544,
+        "created_by": 1394301542
+      }
+    ],
+    "chats": [],
+    "pageData": {
+      "results": [],
+      "totalCount": 0,
+      "maxResults": 500
+    }
+  },
+  "url": "/index.php/ferheng",
+  "version": "fbfedb6b0ecd4cde5e8146cd4d631084",
+  "clearHistory": false,
+  "encryptHistory": false
+}

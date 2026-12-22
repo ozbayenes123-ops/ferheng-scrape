@@ -1,0 +1,1681 @@
+{
+  "url": "https://tirsik.net/index.php",
+  "port": null,
+  "defaults": {},
+  "routes": {
+    "language": {
+      "uri": "ziman",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.login": {
+      "uri": "login",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.index": {
+      "uri": "/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.register": {
+      "uri": "register",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.verify-token-page": {
+      "uri": "token-verification",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.topics.new": {
+      "uri": "mijar-veke",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "page.topics.new_with_title": {
+      "uri": "mijar-veke",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "page.topic": {
+      "uri": "mijar/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.topicByTitle": {
+      "uri": "mijar-title/{title}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "title"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.questions": {
+      "uri": "bipirse",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.questions.create": {
+      "uri": "bipirse-nu",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.question": {
+      "uri": "bipirse/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.entry": {
+      "uri": "peyam/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.zindi": {
+      "uri": "zindi",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.author": {
+      "uri": "niviskar/{id}",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.author.m": {
+      "uri": "niviskar/{id}/{m}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id",
+        "m"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.radio": {
+      "uri": "radyo",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.dictionary": {
+      "uri": "ferheng",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.movies": {
+      "uri": "film",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.movie": {
+      "uri": "film/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.pesbirk": {
+      "uri": "pesbirk",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.pesbirk-question": {
+      "uri": "pesbirk/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.chat": {
+      "uri": "peyam-taybet",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "page.books": {
+      "uri": "pirtuk",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.book": {
+      "uri": "pirtuk/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.caps": {
+      "uri": "caps",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.library": {
+      "uri": "danegeh",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.library.open-file": {
+      "uri": "danegeh/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.library.download-file": {
+      "uri": "danegeh/daxistin/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.last-rated-entries": {
+      "uri": "dengdanendawin",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.statistics": {
+      "uri": "istatistik/{type?}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "type"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.about": {
+      "uri": "derbar",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.random-entries": {
+      "uri": "tevlihev",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.children": {
+      "uri": "zarok",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.contact": {
+      "uri": "tekili",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.empty-references": {
+      "uri": "bnr_vala",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.format": {
+      "uri": "format",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.lrc-edit": {
+      "uri": "lrc-edit",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "page.requested-topics": {
+      "uri": "kuluderd",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.lrc": {
+      "uri": "lrc",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "panel.index": {
+      "uri": "panel",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "panel.comez-list": {
+      "uri": "panel/comez-list",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "panel.redirected-topics": {
+      "uri": "panel/redirected-topics",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "panel.verify-comez": {
+      "uri": "panel/verify-comez/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "panel.cancel-redirect": {
+      "uri": "panel/cancel-redirect/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "panel.delete-topic": {
+      "uri": "panel/delete-topic/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "api.search": {
+      "uri": "search",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.left-sidebar": {
+      "uri": "left-sidebar",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.rate": {
+      "uri": "rate",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.dictionary.search": {
+      "uri": "ferheng/search",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.entry": {
+      "uri": "data/entry/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.notify": {
+      "uri": "notify",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.contact-us": {
+      "uri": "contact-us",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.entry-styled-content": {
+      "uri": "entry-styled-content",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.authors.update": {
+      "uri": "author/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.authors.avatar-update": {
+      "uri": "avatar/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.topics.page-count": {
+      "uri": "topics/page-count/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.topics.details": {
+      "uri": "topics/details/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.topics.filter-data": {
+      "uri": "topics/filter-data/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.topics.check-title": {
+      "uri": "topics/check-title/{title}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "title"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.topics.store": {
+      "uri": "topics",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.topics.update": {
+      "uri": "topics/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.topics.delete": {
+      "uri": "topics/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.requested-topics.check-title": {
+      "uri": "requested-topics/check-title/{title}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "title"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.requested-topics.store": {
+      "uri": "requested-topics",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.requested-topics.update": {
+      "uri": "requested-topics/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.requested-topics.delete": {
+      "uri": "requested-topics/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.last-rated": {
+      "uri": "entries/last-rated",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.entries.store": {
+      "uri": "entries",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.edit": {
+      "uri": "entries/edit/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.update": {
+      "uri": "entries/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.delete": {
+      "uri": "entries/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.draft.store": {
+      "uri": "entries/draft",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.draft.update": {
+      "uri": "entries/draft/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.entries.draft.delete": {
+      "uri": "entries/draft/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.page-count": {
+      "uri": "questions/page-count/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.questions.check-title": {
+      "uri": "questions/check-title/{title}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "parameters": [
+        "title"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.questions.store": {
+      "uri": "questions",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.edit": {
+      "uri": "questions/edit/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.copy-topic": {
+      "uri": "questions/copy-topic/{id}",
+      "methods": [
+        "POST"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.update": {
+      "uri": "questions/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.delete": {
+      "uri": "questions/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.draft.store": {
+      "uri": "questions/draft",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.draft.update": {
+      "uri": "questions/draft/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.questions.draft.delete": {
+      "uri": "questions/draft/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.store": {
+      "uri": "answers",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.edit": {
+      "uri": "answers/edit/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.update": {
+      "uri": "answers/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.delete": {
+      "uri": "answers/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.draft.store": {
+      "uri": "answers/draft",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.draft.update": {
+      "uri": "answers/draft/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.answers.draft.delete": {
+      "uri": "answers/draft/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.current": {
+      "uri": "radio/current",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.radio.data": {
+      "uri": "radio/data",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.radio.statistics": {
+      "uri": "radio/statistics",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.radio.song": {
+      "uri": "radio/song/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.my-songs": {
+      "uri": "radio/my-songs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.all-songs": {
+      "uri": "radio/all-songs",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.dj.start": {
+      "uri": "radio/dj/start",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.upload": {
+      "uri": "radio/upload",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.dislike": {
+      "uri": "radio/dislike",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.radio.lyrics": {
+      "uri": "radio/lyrics",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.radio.": {
+      "uri": "radio/lrc-edit",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.radio.update-lrc": {
+      "uri": "radio/lrc",
+      "methods": [
+        "PUT"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.movies.data": {
+      "uri": "movies/data",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.movies.find": {
+      "uri": "movies/find",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.movies.upload": {
+      "uri": "movies/upload",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.data": {
+      "uri": "pesbirk/data",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.random-to-ask": {
+      "uri": "pesbirk/random-to-ask",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.store": {
+      "uri": "pesbirk",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.update": {
+      "uri": "pesbirk/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.update-ref": {
+      "uri": "pesbirk/ref/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.answer": {
+      "uri": "pesbirk/{id}/answer",
+      "methods": [
+        "POST"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.delete": {
+      "uri": "pesbirk/delete/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.pesbirk.delete-ref": {
+      "uri": "pesbirk/delete-ref/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.books.data": {
+      "uri": "books/data",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.books.upload": {
+      "uri": "books/upload",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.caps.delete": {
+      "uri": "caps/delete/{id}",
+      "methods": [
+        "DELETE"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.caps.upload": {
+      "uri": "caps/upload",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.library.upload": {
+      "uri": "library/upload",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.chat.list": {
+      "uri": "chat/list/{userId}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "userId": "[0-9]+"
+      },
+      "parameters": [
+        "userId"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.chat.messages": {
+      "uri": "chat/messages",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.chat.send": {
+      "uri": "chat/send",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "data.chat.mark-read": {
+      "uri": "chat/mark-read/{id}",
+      "methods": [
+        "POST"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "data.users.single": {
+      "uri": "users/{id}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "id": "[0-9]+"
+      },
+      "parameters": [
+        "id"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "page.dictionary.word": {
+      "uri": "ferheng/{slug}",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "wheres": {
+        "slug": ".+"
+      },
+      "parameters": [
+        "slug"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "auth.login": {
+      "uri": "auth/login",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "auth.register": {
+      "uri": "auth/register",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "auth.logout": {
+      "uri": "auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "auth.change-password": {
+      "uri": "auth/change-password",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "auth.change-email": {
+      "uri": "auth/change-email",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "auth.forgot-password": {
+      "uri": "auth/forgot-password",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "auth.verify-token": {
+      "uri": "auth/token-verification",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "auth.email-verification-request": {
+      "uri": "auth/email-verification-request",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web"
+      ]
+    },
+    "email-test": {
+      "uri": "email-test",
+      "methods": [
+        "POST"
+      ],
+      "middleware": [
+        "web",
+        "auth:web"
+      ]
+    },
+    "migration.": {
+      "uri": "migration/movie",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "middleware": [
+        "web"
+      ]
+    }
+  }
+}
