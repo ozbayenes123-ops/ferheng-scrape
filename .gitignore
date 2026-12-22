@@ -1,4 +1,4 @@
-# Databases (release data is stored as chunks in data/parts/)
+# Databases (built locally or fetched from GitHub Releases)
 *.db
 *.db-wal
 *.db-shm
@@ -6,8 +6,12 @@
 *.sqlite3
 
 # Python
+.venv/
 __pycache__/
 *.pyc
+
+# Pipeline cache (re-downloaded from the pinned Kurdish-Tech commit)
+sources/
 
 # Android / Gradle build output
 .gradle/
@@ -21,9 +25,6 @@ local.properties
 *.dex
 *.jar
 !android/gradle/wrapper/gradle-wrapper.jar
-
-# Local toolchain archives (the zip is stored chunked in data/parts/)
-.tools/
 
 # Logs
 *.log

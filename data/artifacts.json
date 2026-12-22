@@ -1,0 +1,23 @@
+{
+  "repository": "ozbayenes123-ops/ferheng-scrape",
+  "release_tag": "data-v1",
+  "artifacts": {
+    "ferheng": {
+      "asset": "ferheng.db",
+      "size": 210427904,
+      "sha256": "16ef0de3cecaacf253d40b3bcb3cc92014d6766ae316535b32ec0a117eec5443",
+      "destinations": [
+        "ferheng.db"
+      ]
+    },
+    "dictionary": {
+      "asset": "dictionary.db",
+      "size": 251199488,
+      "sha256": "a056ce037f1dbd297f410cbd6be1bf50d1b069a9b4a9ba7c68a2928fb4e15e31",
+      "destinations": [
+        "artifacts/dictionary.db",
+        "android/app/src/main/assets/database/dictionary.db"
+      ]
+    }
+  }
+}

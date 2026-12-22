@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.net.Uri
 import com.enesozbay.ferheng.BuildConfig
+import org.json.JSONArray
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -72,14 +73,22 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         db.execSQL("CREATE INDEX IF NOT EXISTS entries_source_idx ON entries(source)")
         db.execSQL("CREATE INDEX IF NOT EXISTS entries_language_idx ON entries(language_code, from_language_code, to_language_code)")
         try {
-            db.execSQL("CREATE VIRTUAL TABLE IF NOT EXISTS entries_fts USING fts4(word, word_folded, definition, pos_title, content='entries')")
+            db.execSQL("CREATE VIRTUAL TABLE IF NOT EXISTS entries_fts USING fts4(word_folded, content='entries')")
         } catch (_: Exception) {
             // Some old Android SQLite builds may not expose FTS4. LIKE fallback remains available.
         }
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        if (oldVersion < 1) onCreate(db)
+        if (oldVersion < 2) {
+            db.execSQL("DROP TABLE IF EXISTS entries_fts")
+            try {
+                db.execSQL("CREATE VIRTUAL TABLE IF NOT EXISTS entries_fts USING fts4(word_folded, content='entries')")
+                db.execSQL("INSERT INTO entries_fts(entries_fts) VALUES('rebuild')")
+            } catch (_: Exception) {
+                // LIKE fallback remains available if FTS4 is missing.
+            }
+        }
     }
 
     fun status(): DictionaryStatus {
@@ -94,6 +103,19 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
 
     fun availableDirections(source: String? = null): List<DictionaryDirection> {
         val db = readableDatabase
+        if (source == "kurdish-tech") return emptyList()
+        metadataString(db, "directions")?.let { raw ->
+            val parsed = runCatching {
+                val array = JSONArray(raw)
+                buildList {
+                    for (index in 0 until array.length()) {
+                        val item = array.getJSONObject(index)
+                        add(DictionaryDirection(item.getString("from"), item.getString("to")))
+                    }
+                }
+            }.getOrNull()
+            if (parsed != null) return parsed
+        }
         val selection = StringBuilder(
             "from_language_code IS NOT NULL AND to_language_code IS NOT NULL",
         )
@@ -122,7 +144,14 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         }
     }
 
-    fun search(query: String, source: String?, fromLanguageCode: String?, toLanguageCode: String?): List<DictionaryResult> {
+    fun search(
+        query: String,
+        source: String?,
+        fromLanguageCode: String?,
+        toLanguageCode: String?,
+        limit: Int = 50,
+        offset: Int = 0,
+    ): List<DictionaryResult> {
         val folded = SearchNormalizer.normalize(query)
         if (folded.isBlank()) return emptyList()
 
@@ -133,10 +162,25 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         val match = terms.joinToString(" ") { "$it*" }
         val db = readableDatabase
         return try {
-            searchWithFts(db, match, folded, source, fromLanguageCode, toLanguageCode)
+            searchWithFts(db, match, folded, source, fromLanguageCode, toLanguageCode, limit, offset)
         } catch (_: Exception) {
-            searchWithLike(db, folded, source, fromLanguageCode, toLanguageCode)
+            searchWithLike(db, terms, folded, source, fromLanguageCode, toLanguageCode, limit, offset)
         }
+    }
+
+    fun entriesByIds(ids: List<Long>): List<DictionaryResult> {
+        if (ids.isEmpty()) return emptyList()
+        val placeholders = ids.joinToString(",") { "?" }
+        val sql = """
+            SELECT id, source, source_ref, word, definition, language_code,
+                   from_language_code, to_language_code, pos_title
+            FROM entries
+            WHERE id IN ($placeholders)
+        """.trimIndent()
+        val rows = readableDatabase.rawQuery(sql, ids.map { it.toString() }.toTypedArray())
+            .use { cursor -> cursor.toResults() }
+        val byId = rows.associateBy { it.id }
+        return ids.mapNotNull { byId[it] }
     }
 
     private fun searchWithFts(
@@ -146,6 +190,8 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         source: String?,
         fromLanguageCode: String?,
         toLanguageCode: String?,
+        limit: Int,
+        offset: Int,
     ): List<DictionaryResult> {
         val where = StringBuilder("entries_fts MATCH ?")
         val args = arrayListOf(match)
@@ -163,32 +209,37 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         }
         args += folded
         args += "$folded%"
-        args += "50"
+        args += limit.toString()
+        args += offset.toString()
         val sql = """
             SELECT e.id, e.source, e.word, e.definition, e.language_code,
                    e.from_language_code, e.to_language_code, e.pos_title, e.source_ref
             FROM entries_fts
-            JOIN entries e ON e.id = entries_fts.rowid
+            CROSS JOIN entries e ON e.id = entries_fts.rowid
             WHERE $where
             ORDER BY CASE
                 WHEN e.word_folded = ? THEN 0
                 WHEN e.word_folded LIKE ? THEN 1
                 ELSE 2
             END, e.word COLLATE NOCASE
-            LIMIT ?
+            LIMIT ? OFFSET ?
         """.trimIndent()
         return db.rawQuery(sql, args.toTypedArray()).use { cursor -> cursor.toResults() }
     }
 
     private fun searchWithLike(
         db: SQLiteDatabase,
+        terms: List<String>,
         folded: String,
         source: String?,
         fromLanguageCode: String?,
         toLanguageCode: String?,
+        limit: Int,
+        offset: Int,
     ): List<DictionaryResult> {
-        val selection = StringBuilder("word_folded LIKE ?")
-        val args = arrayListOf("$folded%")
+        val selection = StringBuilder(terms.joinToString(" AND ") { "word_folded LIKE ?" })
+        val args = arrayListOf<String>()
+        terms.forEach { args += "%$it%" }
         if (source != null) {
             selection.append(" AND source = ?")
             args += source
@@ -203,6 +254,8 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         }
         args += folded
         args += "$folded%"
+        args += limit.toString()
+        args += offset.toString()
         val sql = """
             SELECT id, source, source_ref, word, definition, language_code,
                    from_language_code, to_language_code, pos_title
@@ -213,7 +266,7 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
                 WHEN word_folded LIKE ? THEN 1
                 ELSE 2
             END, word COLLATE NOCASE
-            LIMIT 50
+            LIMIT ? OFFSET ?
         """.trimIndent()
         return db.rawQuery(sql, args.toTypedArray()).use { cursor -> cursor.toResults() }
     }
@@ -258,6 +311,13 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
         arrayOf(key),
     ).use { cursor ->
         if (cursor.moveToFirst()) cursor.getString(0).trim('"').toLongOrNull() else null
+    }
+
+    private fun metadataString(db: SQLiteDatabase, key: String): String? = db.rawQuery(
+        "SELECT value FROM metadata WHERE key = ?",
+        arrayOf(key),
+    ).use { cursor ->
+        if (cursor.moveToFirst()) cursor.getString(0) else null
     }
 
     private fun sourceUrl(source: String, sourceRef: String): String = when (source) {
@@ -315,7 +375,7 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
     companion object {
         private const val DATABASE_NAME = "dictionary.db"
         private const val DATABASE_ASSET = "database/dictionary.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
         private val BUNDLED_DATABASE_VERSION = BuildConfig.DICTIONARY_ASSET_VERSION
         private val FTS_UNSAFE = Regex("[^\\p{L}\\p{N}_]")
 
@@ -324,10 +384,6 @@ class DictionaryDatabase private constructor(context: Context) : SQLiteOpenHelpe
 
         fun get(context: Context): DictionaryDatabase = instance ?: synchronized(this) {
             instance ?: DictionaryDatabase(context).also { instance = it }
-        }
-
-        fun normalizeForSearch(value: String): String {
-            return SearchNormalizer.normalize(value)
         }
     }
 }

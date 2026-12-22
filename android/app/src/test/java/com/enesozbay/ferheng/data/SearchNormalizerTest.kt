@@ -13,4 +13,16 @@ class SearchNormalizerTest {
     fun removes_diacritics_and_collapses_spaces() {
         assertEquals("sev u roj", SearchNormalizer.normalize("  Şev û   Roj  "))
     }
+
+    @Test
+    fun folds_turkish_and_kurdish_letters_to_ascii() {
+        assertEquals("istanbul", SearchNormalizer.normalize("İstanbul"))
+        assertEquals("ce u", SearchNormalizer.normalize("Çê û"))
+    }
+
+    @Test
+    fun folds_arabic_script_variants() {
+        assertEquals("كتاب", SearchNormalizer.normalize("کتاب"))
+        assertEquals("", SearchNormalizer.normalize("   "))
+    }
 }

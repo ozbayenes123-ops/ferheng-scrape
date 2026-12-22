@@ -4,10 +4,20 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- F monogram: stem + top bar in cream, middle bar in amber -->
     <path
-        android:pathData="M42,36 L42,72 M42,36 L66,36 M42,51 L60,51"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="14"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:pathData="M42,35 L42,73"
+        android:strokeColor="#FFF3DC"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M42,35 L69,35"
+        android:strokeColor="#FFF3DC"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M42,54 L60,54"
+        android:strokeColor="#F2B65A"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
 </vector>

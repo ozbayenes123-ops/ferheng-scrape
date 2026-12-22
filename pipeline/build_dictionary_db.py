@@ -86,11 +86,13 @@ def html_to_text(value: str) -> str:
     """Turn Tirsik's small HTML fragments into safe display text."""
 
     text = html.unescape(value or "")
+    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\u00a0", " ")
     text = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
     text = re.sub(r"</(?:p|div|li|h[1-6])\s*>", "\n", text, flags=re.IGNORECASE)
     text = re.sub(r"<[^>]*>", "", text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n[ \t]+", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
 
@@ -212,7 +214,7 @@ def initialize_database(connection: sqlite3.Connection) -> None:
     connection.executescript(
         """
         PRAGMA foreign_keys = ON;
-        PRAGMA user_version = 1;
+        PRAGMA user_version = 2;
 
         CREATE TABLE metadata (
             key TEXT PRIMARY KEY NOT NULL,
@@ -320,10 +322,7 @@ def build_fts(connection: sqlite3.Connection) -> None:
         connection.execute(
             """
             CREATE VIRTUAL TABLE entries_fts USING fts4(
-                word,
                 word_folded,
-                definition,
-                pos_title,
                 content='entries'
             )
             """
@@ -331,10 +330,7 @@ def build_fts(connection: sqlite3.Connection) -> None:
     except sqlite3.OperationalError as exc:
         raise RuntimeError("This Python SQLite build does not provide FTS4") from exc
     connection.execute(
-        """
-        INSERT INTO entries_fts(rowid, word, word_folded, definition, pos_title)
-        SELECT id, word, word_folded, definition, pos_title FROM entries
-        """
+        "INSERT INTO entries_fts(rowid, word_folded) SELECT id, word_folded FROM entries"
     )
 
 
@@ -349,8 +345,20 @@ def write_metadata(connection: sqlite3.Connection, github_ref: str, counts: Coun
         source: connection.execute("SELECT COUNT(DISTINCT word) FROM entries WHERE source = ?", (source,)).fetchone()[0]
         for source in ("kurdish-tech", "tirsik")
     }
+    directions = [
+        {"from": from_code, "to": to_code}
+        for from_code, to_code in connection.execute(
+            """
+            SELECT DISTINCT from_language_code, to_language_code
+            FROM entries
+            WHERE from_language_code IS NOT NULL AND to_language_code IS NOT NULL
+            ORDER BY from_language_code, to_language_code
+            """
+        )
+    ]
     metadata = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "search_index": "fts4(word_folded)",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "github_repo": GITHUB_REPO,
         "github_ref": github_ref,
@@ -359,6 +367,7 @@ def write_metadata(connection: sqlite3.Connection, github_ref: str, counts: Coun
         "source_counts": source_counts,
         "source_distinct_words": source_distinct_words,
         "pipeline_input_counts": dict(counts),
+        "directions": directions,
     }
     for key, value in metadata.items():
         connection.execute("INSERT OR REPLACE INTO metadata(key, value) VALUES (?, ?)", (key, json.dumps(value, ensure_ascii=False)))

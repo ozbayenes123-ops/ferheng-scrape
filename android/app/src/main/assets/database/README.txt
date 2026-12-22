@@ -1,7 +1,10 @@
-Run the data pipeline and copy its output here:
+The Android build expects dictionary.db in this directory.
 
-python pipeline/build_dictionary_db.py --force
-Copy-Item artifacts/dictionary.db android/app/src/main/assets/database/dictionary.db -Force
+From the project root, either download the release database or build it:
+
+    python data/fetch_data.py dictionary
+    # or
+    make db
 
 Keep artifacts/dictionary_manifest.json beside the generated database. The
 Android build reads its database_sha256 value and uses it to refresh an older

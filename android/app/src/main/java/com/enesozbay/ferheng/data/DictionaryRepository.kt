@@ -17,5 +17,9 @@ class DictionaryRepository(context: Context) {
         source: String?,
         fromLanguageCode: String?,
         toLanguageCode: String?,
-    ): List<DictionaryResult> = database.search(query, source, fromLanguageCode, toLanguageCode)
+        limit: Int = 50,
+        offset: Int = 0,
+    ): List<DictionaryResult> = database.search(query, source, fromLanguageCode, toLanguageCode, limit, offset)
+
+    fun favorites(ids: List<Long>): List<DictionaryResult> = database.entriesByIds(ids)
 }

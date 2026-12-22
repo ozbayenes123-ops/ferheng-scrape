@@ -16,6 +16,17 @@ val dictionaryAssetVersion = dictionaryManifest
         "unversioned"
     }
 
+val releaseKeystore = System.getenv("FERHENG_KEYSTORE")
+val releaseKeystorePassword = System.getenv("FERHENG_KEYSTORE_PASSWORD")
+val releaseKeyAlias = System.getenv("FERHENG_KEY_ALIAS")
+val releaseKeyPassword = System.getenv("FERHENG_KEY_PASSWORD")
+val hasReleaseSigning = listOf(
+    releaseKeystore,
+    releaseKeystorePassword,
+    releaseKeyAlias,
+    releaseKeyPassword,
+).all { !it.isNullOrBlank() } && file(releaseKeystore!!).isFile
+
 android {
     namespace = "com.enesozbay.ferheng"
     compileSdk = 35
@@ -24,8 +35,8 @@ android {
         applicationId = "com.enesozbay.ferheng"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 6
+        versionName = "0.6.0"
 
         buildConfigField("String", "DICTIONARY_ASSET_VERSION", "\"$dictionaryAssetVersion\"")
 
@@ -35,13 +46,26 @@ android {
         }
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseKeystore!!)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 
@@ -67,6 +91,7 @@ android {
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.activity:activity-compose:1.10.0")
+    implementation("androidx.compose.animation:animation")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.material3:material3")
