@@ -1,0 +1,42 @@
+# Databases and generated data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+artifacts/
+sources/
+
+# Python
+__pycache__/
+*.pyc
+
+# Android / Gradle build output
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+*.dex
+*.jar
+
+# Local toolchain archives
+.tools/
+
+# Downloaded third-party web assets (fetched by download_js.py / download_chunks.py)
+/app-*.js
+/PageDictionary-*.js
+/PageDictWord-*.js
+/dictionary_helpers-*.js
+/theme_setup-*.js
+/ferheng_raw.html
+/data_page.json
+/ziggy_full.json
+
+# Logs
+*.log
+*_err.txt
+*_out.txt

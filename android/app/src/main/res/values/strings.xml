@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Ferheng</string>
+    <string name="app_tagline">Kürtçe sözlüğü • çevrimdışı</string>
+    <string name="about_content_description">Kaynaklar ve lisanslar</string>
+    <string name="search_label">Kelime ara</string>
+    <string name="search_placeholder">Örn. roj, şev, kirin</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="source_filter_title">Kaynak</string>
+    <string name="source_all">Tümü</string>
+    <string name="source_wikiferheng">Wîkîferheng</string>
+    <string name="source_tirsik">Tirsik</string>
+    <string name="direction_filter_title">Dil yönü</string>
+    <string name="all_directions">Tüm yönler</string>
+    <string name="no_direction_data">Dil yönü bilgisi bulunmuyor</string>
+    <string name="status_loading">Sözlük hazırlanıyor</string>
+    <string name="status_ready">%1$,d kayıt çevrimdışı hazır</string>
+    <string name="distinct_words">%1$,d benzersiz kelime</string>
+    <string name="status_no_data">Veri paketi bulunamadı</string>
+    <string name="searching">Aranıyor…</string>
+    <string name="search_hint_title">Aramaya başla</string>
+    <string name="search_hint">Bir kelime yazın. Sonuçları kaynak ve dil yönüne göre daraltabilirsiniz.</string>
+    <string name="no_results_title">Sonuç bulunamadı</string>
+    <string name="no_results">Bu filtrelerle eşleşen kayıt yok. Farklı bir kelime veya filtre deneyin.</string>
+    <string name="results_count">%1$d sonuç gösteriliyor</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="generic_error">Beklenmeyen bir sorun oluştu.</string>
+    <string name="database_error">Sözlük veritabanı açılamadı.</string>
+    <string name="search_error">Arama sırasında bir sorun oluştu.</string>
+    <string name="empty_database_title">Sözlük veri paketi bulunamadı</string>
+    <string name="empty_database_text">Veri paketi yüklenemedi. Uygulamayı yeniden başlatın veya yeniden yükleyin.</string>
+    <string name="definition_missing">Tanım bulunmuyor.</string>
+    <string name="open_source">Kaynağı aç</string>
+    <string name="about_title">Kaynaklar ve lisanslar</string>
+    <string name="about_text">Wîkîferheng verisi Kurdish-Tech deposundan gelir ve CC BY-SA 4.0 + GFDL koşullarına tabidir. Tirsik verisi tirsik.net kaynağından gelir. Tirsik verisinin yeniden dağıtım lisansı doğrulanmadığı için bu paket yayınlanmadan önce izin kontrol edilmelidir. Uygulama arama sırasında internet bağlantısı kullanmaz.</string>
+    <string name="close">Kapat</string>
+</resources>
