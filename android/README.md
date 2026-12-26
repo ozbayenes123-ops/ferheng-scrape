@@ -70,6 +70,9 @@ Without those variables the release build is unsigned (useful for R8 checks).
 - Search history (local, max 10) and a favorites dialog with tap-to-search.
 - Paper & ink interface in light/dark themes with bundled Fraunces + Manrope
   fonts (SIL OFL 1.1); no Scaffold/TopAppBar/OutlinedTextField wrappers.
+- Interface language selector (Türkçe / Kurdî) in the About dialog, backed by
+  `values-ku` resources, per-app locale in `MainActivity.attachBaseContext`,
+  and a SharedPreferences preference that survives restarts.
 - Adaptive F monogram launcher icon (gradient background, amber middle bar,
   monochrome layer) and matching in-app brand tile.
 - Keyboard-friendly input path: `BasicTextField`, single `safeDrawingPadding()`

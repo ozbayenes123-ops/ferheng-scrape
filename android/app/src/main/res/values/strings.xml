@@ -47,6 +47,9 @@
     <string name="remove_favorite">Favorilerden çıkar</string>
     <string name="about_title">Ferheng</string>
     <string name="about_version">Sürüm %1$s</string>
+    <string name="language_title">Arayüz dili</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_kurdish">Kurdî</string>
     <string name="about_text">Wîkîferheng verisi Kurdish-Tech deposundan gelir ve CC BY-SA 4.0 + GFDL koşullarına tabidir. Tirsik verisi tirsik.net kaynağından gelir. Tirsik verisinin yeniden dağıtım lisansı doğrulanmadığı için bu paket yayınlanmadan önce izin kontrol edilmelidir. Uygulama arama sırasında internet bağlantısı kullanmaz.</string>
     <string name="close">Kapat</string>
 </resources>

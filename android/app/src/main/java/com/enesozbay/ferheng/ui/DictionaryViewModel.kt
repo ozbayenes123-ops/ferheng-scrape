@@ -31,6 +31,7 @@ data class DictionaryUiState(
     val history: List<String> = emptyList(),
     val favorites: List<Long> = emptyList(),
     val favoriteResults: List<DictionaryResult> = emptyList(),
+    val language: String = UserDataStore.DEFAULT_LANGUAGE,
     val status: DictionaryStatus = DictionaryStatus(false, 0, 0, ""),
     val isInitializing: Boolean = true,
     val isLoading: Boolean = false,
@@ -133,12 +134,14 @@ class DictionaryViewModel(application: Application) : AndroidViewModel(applicati
                 val directions = repository.availableDirections().map(::toDirectionFilter)
                 val history = userData.history()
                 val favorites = userData.favorites()
+                val language = userData.language()
                 _state.update {
                     it.copy(
                         status = status,
                         directions = directions,
                         history = history,
                         favorites = favorites,
+                        language = language,
                         isInitializing = false,
                     )
                 }
@@ -229,6 +232,12 @@ class DictionaryViewModel(application: Application) : AndroidViewModel(applicati
     fun retry() {
         loadStatus()
         retryToken.update { it + 1 }
+    }
+
+    fun setLanguage(code: String) {
+        if (code != "tr" && code != "ku") return
+        userData.saveLanguage(code)
+        _state.update { it.copy(language = code) }
     }
 
     fun clearHistory() {

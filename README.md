@@ -18,7 +18,7 @@ The project has two data sources:
 | Kurdish-Tech importer | Working; pinned Git commit |
 | Combined SQLite database | Built and validated (251.2 MB, 1,015,139 rows) |
 | SQLite FTS4 search | Word-prefix search on folded text; fast filtered queries |
-| Android Compose app | 0.6.0: editorial UI (Fraunces/Manrope, paper & ink), filter sheet, F monogram logo, pagination, history, favorites |
+| Android Compose app | 0.7.0: editorial UI (Fraunces/Manrope, paper & ink), Türkçe/Kurdî interface, filter sheet, F monogram logo, pagination, history, favorites |
 | Release build | R8 minification + resource shrinking; signing via env vars |
 | Data distribution | GitHub Release assets (`data-v1`) via `data/fetch_data.py` |
 | Play Store packaging | Signed AAB, Play Asset Delivery: pending |
@@ -202,6 +202,9 @@ server at runtime.
   for one-tap prefix search.
 - Fonts: Fraunces (display serif) and Manrope (UI/body), SIL Open Font License
   1.1; amber focus/active accents and paper & ink palette in light/dark themes.
+- Interface language selector in the About dialog: Türkçe or Kurdî (Kurmancî),
+  applied via per-app locale (`values-ku`) on `MainActivity.attachBaseContext`
+  and stored in SharedPreferences.
 - Favorites dialog (tap a favorite to search it again) and recent searches
   (max 10), stored locally with SharedPreferences.
 - Modern F monogram brand: adaptive launcher icon with gradient background,
@@ -228,7 +231,7 @@ cd android
 
 or from the project root: `make test-android`, `make apk`.
 
-Prebuilt debug APKs are attached to GitHub Releases (`v0.6.0` is the current
+Prebuilt debug APKs are attached to GitHub Releases (`v0.7.0` is the current
 build).
 
 Release builds enable R8 minification and resource shrinking and are signed

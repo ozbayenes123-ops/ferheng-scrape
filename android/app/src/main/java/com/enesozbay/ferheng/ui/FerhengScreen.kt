@@ -88,7 +88,10 @@ private val KURDISH_ALPHABET = listOf(
 )
 
 @Composable
-fun FerhengScreen(viewModel: DictionaryViewModel) {
+fun FerhengScreen(
+    viewModel: DictionaryViewModel,
+    onLanguageChanged: () -> Unit = {},
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showAbout by remember { mutableStateOf(false) }
     var showFavorites by remember { mutableStateOf(false) }
@@ -201,7 +204,16 @@ fun FerhengScreen(viewModel: DictionaryViewModel) {
     }
 
     if (showAbout) {
-        AboutDialog(onDismiss = { showAbout = false })
+        AboutDialog(
+            onDismiss = { showAbout = false },
+            language = state.language,
+            onSelectLanguage = { code ->
+                if (code != state.language) {
+                    viewModel.setLanguage(code)
+                    onLanguageChanged()
+                }
+            },
+        )
     }
 }
 

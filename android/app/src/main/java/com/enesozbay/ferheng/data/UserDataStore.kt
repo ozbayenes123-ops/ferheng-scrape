@@ -26,6 +26,12 @@ class UserDataStore(context: Context) {
         writeList(KEY_FAVORITES, ids.map { it.toString() })
     }
 
+    fun language(): String = prefs.getString(KEY_LANGUAGE, DEFAULT_LANGUAGE) ?: DEFAULT_LANGUAGE
+
+    fun saveLanguage(code: String) {
+        prefs.edit().putString(KEY_LANGUAGE, code).apply()
+    }
+
     private fun readList(key: String): List<String> {
         val raw = prefs.getString(key, null) ?: return emptyList()
         return runCatching {
@@ -42,7 +48,14 @@ class UserDataStore(context: Context) {
         private const val PREFS_NAME = "ferheng_user_data"
         private const val KEY_HISTORY = "search_history"
         private const val KEY_FAVORITES = "favorite_ids"
+        private const val KEY_LANGUAGE = "ui_language"
+        const val DEFAULT_LANGUAGE = "tr"
         const val MAX_HISTORY = 10
+
+        fun languageTag(context: Context): String {
+            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            return prefs.getString(KEY_LANGUAGE, DEFAULT_LANGUAGE) ?: DEFAULT_LANGUAGE
+        }
 
         /** Keeps history compact while the user refines a query (typing "roj" after "ro"). */
         internal fun mergeHistory(current: List<String>, query: String): List<String> {
